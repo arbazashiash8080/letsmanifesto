@@ -2,263 +2,205 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>It Starts With Wanting by Arbaz Ali</title>
-<script src="./vendor/react.js"></script>
-<script src="./vendor/react-dom.js"></script>
-<script src="./support.js"></script>
+<meta name="description" content="You know exactly what to do. You just don't do it. A practical book on wanting, starting and finishing.">
+<meta property="og:title" content="It Starts With Wanting by Arbaz Ali">
+<meta property="og:description" content="You know exactly what to do. You just don't do it. This book starts there.">
+<meta name="theme-color" content="#F4E9D8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* Mobile first: base styles are for phones; larger screens are added in min-width queries. */
+:root{color-scheme:light;--bg:#F4E9D8;--card:#FBF3E6;--ink:#2E2118;--soft:#5C4839;--accent:#A5481F;--serif:'Newsreader',Georgia,serif;
+--lift:8px 10px 22px rgba(133,86,45,.20),inset -6px -6px 12px rgba(160,105,55,.12),inset 6px 6px 12px rgba(255,255,255,.92);
+--press:6px 8px 16px rgba(125,52,20,.36),inset -4px -5px 9px rgba(80,28,6,.40),inset 4px 5px 9px rgba(255,196,160,.45)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:1080px;margin:0 auto;padding:12px 16px calc(116px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:40px}
+section{scroll-margin-top:12px;min-width:0}
+h1,h2,.big{font-family:var(--serif);font-weight:700;text-wrap:balance}
+h1{margin:0;font-size:clamp(32px,9.4vw,42px);line-height:1.06}
+h1 span{color:var(--accent)}
+h2{margin:0;font-size:30px;line-height:1.12}
+h3{margin:0 0 10px;font-size:19px}
+p{margin:0}
+img{display:block;max-width:100%;height:auto}
+.clay{background:var(--card);box-shadow:var(--lift);border-radius:26px}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:22px 18px 26px;border-radius:34px}
+.by{font-size:14px;font-weight:800;color:#8F3D1E}
+.book{width:min(52vw,220px);padding:8px;border-radius:22px;background:#EBD9BE;transform:rotate(-2.5deg);box-shadow:12px 16px 26px rgba(110,66,30,.30),inset -5px -5px 10px rgba(130,80,35,.24),inset 5px 5px 10px rgba(255,255,255,.75)}
+.book img{width:100%;aspect-ratio:2/3;border-radius:15px}
+.copy{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;min-width:0}
+.lead{color:var(--soft)}
+.price{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;color:var(--soft)}
+.price strong{font-size:38px;line-height:1.1;color:var(--ink)}
+.off{padding:4px 12px;border-radius:99px;background:#DFE6CC;color:var(--ink);font-size:14px;font-weight:800;box-shadow:inset -3px -3px 6px rgba(90,110,50,.2),inset 3px 3px 6px rgba(255,255,255,.8)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;width:100%;padding:0 26px;border-radius:99px;font-weight:800;font-size:18px;text-decoration:none;text-align:center;touch-action:manipulation;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.primary{background:var(--accent);color:#FFF8EF;box-shadow:var(--press)}
+.second{background:var(--bg);color:var(--ink);box-shadow:var(--lift)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;margin:0;list-style:none;font-size:13px;font-weight:800}
+.chips li{padding:6px 12px;border-radius:99px;background:#F6DFB4;box-shadow:inset -3px -3px 6px rgba(150,100,30,.2),inset 3px 3px 6px rgba(255,255,255,.8)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.head{padding:0 4px;display:flex;flex-direction:column;gap:6px}
+.head p{color:var(--soft)}
+.all{align-self:flex-start;min-height:46px;padding:0 20px;border:0;cursor:pointer;color:var(--ink);font:800 15px 'Nunito',system-ui,sans-serif;border-radius:99px}
+summary{display:flex;align-items:center;gap:12px;min-height:76px;padding:14px;cursor:pointer;list-style:none;border-radius:26px}
+summary::-webkit-details-marker{display:none}
+.num{flex:0 0 44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:15px;font:700 17px var(--serif);box-shadow:inset -3px -3px 7px rgba(120,75,35,.22),inset 3px 3px 7px rgba(255,255,255,.75)}
+.ptext{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.ptext strong{font-size:16px}
+.ptext span{font-size:14px;color:var(--soft)}
+.ptext em{font-style:normal;font-size:12px;font-weight:800;color:#8F3D1E}
+.sign{flex:0 0 auto;font-size:26px;font-weight:700;color:var(--accent)}
+.sign::before{content:"+"}
+details[open] .sign::before{content:"\2212"}
+.part ul{list-style:none;margin:0;padding:0 14px 12px}
+.part li{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:8px;padding:11px 2px;border-top:2px dotted #E3CDAE;font-size:15px;line-height:1.45}
+.part li b{color:var(--accent);grid-row:span 2}
+.part li small{font-size:12px;color:#6B5444}
+.guide{display:flex;flex-direction:column;gap:12px;padding:20px;background:#F6DFB4;text-align:center}
+.guide strong{font-size:19px}
+.vs{padding:22px;border-radius:26px}
+.vs small{display:block;font-size:14px;font-weight:800}
+.vs .big{font-size:28px;line-height:1.2}
+.old{background:#E9DECD;color:var(--soft);box-shadow:inset 6px 6px 14px rgba(130,90,50,.18),inset -6px -6px 14px rgba(255,255,255,.8)}
+.new{background:var(--accent);color:#FFF8EF;box-shadow:var(--press)}
+.learn{padding:22px}
+.learn ul,.learn ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.final{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:30px 20px;border-radius:34px;background:#F3D5C6}
+footer{text-align:center;font-size:13px;color:#6B5444}
+.bar{position:fixed;z-index:20;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:99px;transition:transform .25s,visibility .25s}
+.bar.away{transform:translateY(160%);visibility:hidden}
+.bar div{display:flex;flex-direction:column;line-height:1.2;white-space:nowrap}
+.bar strong{font-size:22px}
+.bar small{font-size:12px;color:var(--soft)}
+.bar .btn{flex:1;min-height:52px;font-size:17px;padding:0 14px}
+@media (min-width:600px){
+ .btn{width:auto;min-width:240px}
+ .bar{left:50%;right:auto;width:440px;margin-left:-220px}
+ .bar .btn{min-width:0}
+ h2{font-size:40px}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ .guide,.final{align-items:center}
+}
+@media (min-width:900px){
+ main{padding-top:24px;gap:64px}
+ .hero{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);grid-template-areas:"book by" "book copy";align-content:center;text-align:left;column-gap:56px;padding:56px;border-radius:48px}
+ .by{grid-area:by;align-self:end}
+ .book{grid-area:book;width:100%}
+ .copy{grid-area:copy;align-items:flex-start;align-self:start}
+ .copy .price,.copy .chips{justify-content:flex-start}
+ h1{font-size:60px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
-<x-dc>
-<helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
-<style>
-body{margin:0;background:#F4E9D8}
-a{color:#8F3D1E}a:hover{color:#6E2D14}
-button{font-family:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid #2E2118;outline-offset:3px}
-</style>
-</helmet>
-
-<div style="background: #F4E9D8; color: #2E2118; font-family: 'Nunito', system-ui, sans-serif; line-height: 1.6; padding: 24px 16px 40px">
-<main style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
-
-<section aria-label="About the book" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding: clamp(24px, 5vw, 64px); border-radius: 48px; background: #FBF3E6; box-shadow: 18px 22px 44px rgba(133,86,45,0.20), inset -10px -10px 22px rgba(160,105,55,0.12), inset 10px 10px 20px rgba(255,255,255,0.9)">
-
-  <div style="flex: 1 1 300px; min-width: 0; display: flex; justify-content: center">
-    <div style="width: 100%; max-width: 360px; padding: 14px; box-sizing: border-box; border-radius: 34px; background: #EBD9BE; transform: rotate(-2.5deg); box-shadow: 22px 28px 42px rgba(110,66,30,0.30), inset -8px -8px 16px rgba(130,80,35,0.24), inset 8px 8px 16px rgba(255,255,255,0.75)">
-      <img src="./assets/2af562270cb4c0dc9f7d4c404ed56ffd.jpg" alt="Cover of It Starts With Wanting by Arbaz Ali: a person walking a winding road toward sunrise" style="display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; border-radius: 22px">
-    </div>
-  </div>
-
-  <div style="flex: 1.3 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-    <div style="font-weight: 800; font-size: 15px; color: #8F3D1E">It Starts With Wanting · a book by Arbaz Ali</div>
-    <h1 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: clamp(38px, 5.4vw, 66px); line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance">You know exactly what to do. <span style="color: #A5481F">You just don't do it.</span></h1>
-    <p style="margin: 0; font-size: 19px; color: #5C4839; max-width: 56ch">You've watched the reels, saved the affirmations, written the goals in a notebook. And tomorrow looks exactly like today.</p>
-    <p style="margin: 0; font-size: 19px; font-weight: 700; max-width: 56ch">This book starts there. Not with manifestation. With wanting.</p>
-
-    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-      <span style="font-weight: 800; font-size: 38px; line-height: 1.1">₹299</span>
-      <span style="font-size: 20px; color: #6B5444">was <s>₹999</s></span>
-      <span style="padding: 6px 14px; border-radius: 999px; background: #DFE6CC; font-weight: 800; font-size: 14px; box-shadow: inset -3px -3px 6px rgba(90,110,50,0.20), inset 3px 3px 6px rgba(255,255,255,0.8)">70% off</span>
-    </div>
-
-    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
-      <sc-if value="{{ hasLink }}" hint-placeholder-val="{{ false }}">
-        <a href="{{ bookLink }}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 30px; border-radius: 999px; background: #A5481F; color: #FFF8EF; font-weight: 800; font-size: 18px; text-decoration: none; box-shadow: 10px 12px 24px rgba(125,52,20,0.36), inset -5px -6px 10px rgba(80,28,6,0.40), inset 5px 6px 10px rgba(255,196,160,0.45)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"></path></svg>Download the book</a>
-      </sc-if>
-      <sc-if value="{{ noLink }}" hint-placeholder-val="{{ true }}">
-        <button type="button" onClick="{{ explain }}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 30px; border: 0; cursor: pointer; border-radius: 999px; background: #A5481F; color: #FFF8EF; font-weight: 800; font-size: 18px; box-shadow: 10px 12px 24px rgba(125,52,20,0.36), inset -5px -6px 10px rgba(80,28,6,0.40), inset 5px 6px 10px rgba(255,196,160,0.45)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"></path></svg>Download the book</button>
-      </sc-if>
-      <a href="#contents" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 28px; border-radius: 999px; background: #F4E9D8; color: #2E2118; font-weight: 800; font-size: 17px; text-decoration: none; box-shadow: 8px 10px 20px rgba(133,86,45,0.22), inset -4px -4px 9px rgba(160,105,55,0.18), inset 4px 4px 9px rgba(255,255,255,0.95)">See what's inside</a>
-    </div>
-    <sc-if value="{{ showNote }}" hint-placeholder-val="{{ false }}">
-      <div role="status" style="font-size: 15px; font-weight: 700; color: #8F3D1E">The download link hasn't been added yet.</div>
-    </sc-if>
-
-    <div style="display: flex; flex-wrap: wrap; gap: 12px; font-weight: 800; font-size: 14px">
-      <span style="padding: 8px 16px; border-radius: 999px; background: #F6DFB4; box-shadow: inset -3px -3px 6px rgba(150,100,30,0.20), inset 3px 3px 6px rgba(255,255,255,0.8)">44 short chapters</span>
-      <span style="padding: 8px 16px; border-radius: 999px; background: #DFE6CC; box-shadow: inset -3px -3px 6px rgba(90,110,50,0.20), inset 3px 3px 6px rgba(255,255,255,0.8)">One action per chapter</span>
-      <span style="padding: 8px 16px; border-radius: 999px; background: #F3D5C6; box-shadow: inset -3px -3px 6px rgba(150,75,45,0.20), inset 3px 3px 6px rgba(255,255,255,0.8)">272 pages</span>
-    </div>
-  </div>
+<main>
+<section class="hero clay" aria-label="About the book">
+ <div class="by">It Starts With Wanting · by Arbaz Ali</div>
+ <div class="book"><img src="cover.jpg" width="720" height="1080" fetchpriority="high" alt="Cover of It Starts With Wanting by Arbaz Ali"></div>
+ <div class="copy">
+  <h1>You know exactly what to do. <span>You just don't do it.</span></h1>
+  <div class="price"><strong>₹299</strong><span>was <s>₹999</s></span><span class="off">70% off</span></div>
+  <a class="btn primary" data-buy href="https://mintlink.in/m/book-it-starts-with-wanting-cf07ce38"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>Download the book</a>
+  <p class="lead">You've watched the reels, saved the affirmations, written the goals in a notebook. And tomorrow looks exactly like today.</p>
+  <p><strong>This book starts there. Not with manifestation. With wanting.</strong></p>
+  <a class="btn second" href="#contents">See what's inside</a>
+  <ul class="chips"><li>44 short chapters</li><li>One action per chapter</li><li>272 pages</li></ul>
+ </div>
 </section>
 
-<section id="contents" aria-label="Table of contents" style="display: flex; flex-direction: column; gap: 20px">
-  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 0 8px">
-    <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
-      <h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: clamp(32px, 4vw, 46px); line-height: 1.1">Find where you're stuck</h2>
-      <p style="margin: 0; color: #5C4839; font-size: 17px">Nine parts, in order. Tap one to see its chapters.</p>
-    </div>
-    <button type="button" onClick="{{ toggleAll }}" style="min-height: 48px; padding: 0 22px; border: 0; cursor: pointer; border-radius: 999px; background: #FBF3E6; color: #2E2118; font-weight: 800; font-size: 15px; box-shadow: 7px 8px 18px rgba(133,86,45,0.22), inset -4px -4px 8px rgba(160,105,55,0.16), inset 4px 4px 8px rgba(255,255,255,0.95)">{{ allLabel }}</button>
-  </div>
-
-  <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
-    <sc-for list="{{ parts }}" as="part" hint-placeholder-count="9">
-      <li style="border-radius: 28px; background: #FBF3E6; box-shadow: 10px 12px 24px rgba(133,86,45,0.17), inset -6px -6px 12px rgba(160,105,55,0.11), inset 6px 6px 12px rgba(255,255,255,0.92)">
-        <button type="button" onClick="{{ part.toggle }}" aria-expanded="{{ part.open }}" style="width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 0; background: transparent; cursor: pointer; text-align: left; color: #2E2118; border-radius: 28px">
-          <span style="flex: 0 0 auto; width: 52px; height: 52px; border-radius: 18px; display: flex; align-items: center; justify-content: center; background: {{ part.tint }}; font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: 19px; box-shadow: inset -4px -4px 8px rgba(120,75,35,0.22), inset 4px 4px 8px rgba(255,255,255,0.75)">{{ part.num }}</span>
-          <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
-            <span style="font-weight: 800; font-size: 18px; line-height: 1.3">{{ part.title }}</span>
-            <span style="font-size: 15px; color: #6B5444; line-height: 1.4">{{ part.hook }}</span>
-            <span style="font-size: 13px; font-weight: 700; color: #8F3D1E">{{ part.range }}</span>
-          </span>
-          <span aria-hidden="true" style="flex: 0 0 auto; font-size: 28px; font-weight: 700; color: #A5481F">{{ part.sign }}</span>
-        </button>
-        <sc-if value="{{ part.open }}" hint-placeholder-val="{{ false }}">
-          <ul style="list-style: none; margin: 0; padding: 0 20px 18px; display: flex; flex-direction: column">
-            <sc-for list="{{ part.chapters }}" as="ch" hint-placeholder-count="4">
-              <li style="display: flex; gap: 14px; align-items: baseline; padding: 11px 4px; border-top: 2px dotted #E3CDAE">
-                <span style="flex: 0 0 28px; font-weight: 800; color: #A5481F; font-variant-numeric: tabular-nums">{{ ch.n }}</span>
-                <span style="flex: 1 1 auto; min-width: 0">{{ ch.t }}</span>
-                <span style="flex: 0 0 auto; font-size: 14px; color: #6B5444; font-variant-numeric: tabular-nums">p. {{ ch.p }}</span>
-              </li>
-            </sc-for>
-          </ul>
-        </sc-if>
-      </li>
-    </sc-for>
-  </ol>
-
-  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; padding: 24px 28px; border-radius: 32px; background: #F6DFB4; box-shadow: 12px 14px 28px rgba(133,86,45,0.22), inset -7px -7px 14px rgba(150,100,30,0.20), inset 7px 7px 14px rgba(255,255,255,0.7)">
-    <div style="display: flex; flex-direction: column; min-width: 0; flex: 1 1 300px">
-      <strong style="font-size: 20px">Plus the Action Guide, page 269</strong>
-      <span style="color: #4F3D2E">Every small action in one place: first day, mornings, evenings, every week.</span>
-    </div>
-    <a href="#get" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #A5481F; color: #FFF8EF; font-weight: 800; text-decoration: none; box-shadow: 8px 10px 18px rgba(125,52,20,0.34), inset -4px -5px 9px rgba(80,28,6,0.40), inset 4px 5px 9px rgba(255,196,160,0.45)">I found my chapter</a>
-  </div>
+<section id="contents" class="stack" aria-label="Table of contents">
+ <div class="head"><h2>Find where you're stuck</h2><p>Nine parts, in order. Tap one to see its chapters.</p></div>
+ <button type="button" class="all clay" id="all" hidden>Show all 44 chapters</button>
+ <details class="part clay">
+<summary><span class="num" style="background:#F6DFB4">I</span><span class="ptext"><strong>It Starts With Wanting Something</strong><span>You want something but haven’t named it.</span><em>Chapters 1 to 3</em></span><span class="sign" aria-hidden="true"></span></summary>
+<ul><li><b>1</b><span>It Doesn’t Start With Manifestation</span><small>p.&nbsp;9</small></li><li><b>2</b><span>Who This Book Is For: Seven Lives, One Starting Point</span><small>p.&nbsp;17</small></li><li><b>3</b><span>The Goal Map: What Do You Actually Want?</span><small>p.&nbsp;22</small></li></ul>
+</details>
+ <details class="part clay" open>
+<summary><span class="num" style="background:#F3D5C6">II</span><span class="ptext"><strong>Why You Don’t Start</strong><span>You know what to do and still don’t.</span><em>Chapters 4 to 9</em></span><span class="sign" aria-hidden="true"></span></summary>
+<ul><li><b>4</b><span>The Knowing–Doing Gap</span><small>p.&nbsp;28</small></li><li><b>5</b><span>Real Productivity vs. Pretending Productivity</span><small>p.&nbsp;39</small></li><li><b>6</b><span>Perfect Decisions vs. Honest Decisions</span><small>p.&nbsp;44</small></li><li><b>7</b><span>The Overthinking Spiral: Why Smart People Never Feel Ready</span><small>p.&nbsp;49</small></li><li><b>8</b><span>Procrastination: The Delay You Don’t Notice</span><small>p.&nbsp;54</small></li><li><b>9</b><span>Procrastination + Perfection: The Worst Combination</span><small>p.&nbsp;60</small></li></ul>
+</details>
+ <details class="part clay">
+<summary><span class="num" style="background:#DFE6CC">III</span><span class="ptext"><strong>Control First: Stimulation and Environment</strong><span>Your phone keeps winning.</span><em>Chapters 10 to 14</em></span><span class="sign" aria-hidden="true"></span></summary>
+<ul><li><b>10</b><span>Control Your Stimulation Before You Chase Clarity</span><small>p.&nbsp;65</small></li><li><b>11</b><span>Control Your Environment: Design, Not Willpower</span><small>p.&nbsp;73</small></li><li><b>12</b><span>Addictions: A Brief, Honest Note — And Where to Go Deeper</span><small>p.&nbsp;78</small></li><li><b>13</b><span>Boundaries: Constant Access, Real Respect</span><small>p.&nbsp;82</small></li><li><b>14</b><span>Self-Control: Environment, Pause, and the If–Then Plan</span><small>p.&nbsp;86</small></li></ul>
+</details>
+ <details class="part clay">
+<summary><span class="num" style="background:#D8E3E6">IV</span><span class="ptext"><strong>See Yourself: Self-Awareness</strong><span>The voice in your head keeps replaying things.</span><em>Chapters 15 to 20</em></span><span class="sign" aria-hidden="true"></span></summary>
+<ul><li><b>15</b><span>Self-Awareness: Watching Yourself</span><small>p.&nbsp;93</small></li><li><b>16</b><span>Emotional Intelligence: Ownership, Blame, and Directing Your Awareness</span><small>p.&nbsp;99</small></li><li><b>17</b><span>Feelings Are Signals, Not Verdicts</span><small>p.&nbsp;106</small></li><li><b>18</b><span>Self-Respect: The Promise You Keep to Yourself</span><small>p.&nbsp;115</small></li><li><b>19</b><span>Comparison, FOMO, and the Rush: What You Feel When You See Others Ahead</span><small>p.&nbsp;122</small></li><li><b>20</b><span>Your Brain Is Looking For Proof: Confirmation Bias</span><small>p.&nbsp;127</small></li></ul>
+</details>
+ <details class="part clay">
+<summary><span class="num" style="background:#F6DFB4">V</span><span class="ptext"><strong>Dopamine, Calm, and the Nervous System</strong><span>You feel rushed, pulled, and behind.</span><em>Chapters 21 to 27</em></span><span class="sign" aria-hidden="true"></span></summary>
+<ul><li><b>21</b><span>Dopamine: What It Is, How It Works, and Why You Get Pulled</span><small>p.&nbsp;133</small></li><li><b>22</b><span>Slowing Down: The Secret to a Regulated Nervous System</span><small>p.&nbsp;139</small></li><li><b>23</b><span>Calm Inside, Fast Outside: Urgency That Helps vs. Urgency That Hurts</span><small>p.&nbsp;145</small></li><li><b>24</b><span>Systems, Not Stress: Every Thing Has Its Own System</span><small>p.&nbsp;151</small></li><li><b>25</b><span>The Rush State and the Present Moment: Stop Missing Your Life</span><small>p.&nbsp;156</small></li><li><b>26</b><span>The Self-Growth Trap: When Discipline, Obsession, Ego, and Manifestation Become Dopamine</span><small>p.&nbsp;160</small></li><li><b>27</b><span>Life Is Simpler Than You Make It: Opportunities Are Already in Front of You</span><small>p.&nbsp;166</small></li></ul>
+</details>
+ <details class="part clay">
+<summary><span class="num" style="background:#F3D5C6">VI</span><span class="ptext"><strong>Clarity: What Do You Really Want?</strong><span>Your goal is still blurry.</span><em>Chapters 28 to 30</em></span><span class="sign" aria-hidden="true"></span></summary>
+<ul><li><b>28</b><span>Clarity First: The Law of Clarity, and Why Blurry Wants Get Blurry Answers</span><small>p.&nbsp;171</small></li><li><b>29</b><span>Identity and Frequency: Become First, Then Receive</span><small>p.&nbsp;176</small></li><li><b>30</b><span>Feeling First, Thing Second: Present Tense Without Lying to Yourself</span><small>p.&nbsp;183</small></li></ul>
+</details>
+ <details class="part clay">
+<summary><span class="num" style="background:#DFE6CC">VII</span><span class="ptext"><strong>Manifestation: The Core Practice</strong><span>You tried affirmations and nothing moved.</span><em>Chapters 31 to 38</em></span><span class="sign" aria-hidden="true"></span></summary>
+<ul><li><b>31</b><span>The Delusional Optimist: ‘Of Course This Works Out For Me’</span><small>p.&nbsp;188</small></li><li><b>32</b><span>Manifestation Is a Battle</span><small>p.&nbsp;192</small></li><li><b>33</b><span>The 4-Step Formula, In Full</span><small>p.&nbsp;199</small></li><li><b>34</b><span>Gratitude, Daily Practice, and the Mistakes Everyone Makes</span><small>p.&nbsp;203</small></li><li><b>35</b><span>Wanting Without Chasing: The GTA 6 Lesson</span><small>p.&nbsp;208</small></li><li><b>36</b><span>Act Like You’ve Already Won, Then Work Backwards</span><small>p.&nbsp;212</small></li><li><b>37</b><span>The Laws: Alignment, Detachment, Compensation, and the Rest</span><small>p.&nbsp;217</small></li><li><b>38</b><span>Entitlement vs. Ownership: The Gym Test</span><small>p.&nbsp;223</small></li></ul>
+</details>
+ <details class="part clay">
+<summary><span class="num" style="background:#D8E3E6">VIII</span><span class="ptext"><strong>Action, Trust, and Finishing</strong><span>You start a lot and finish little.</span><em>Chapters 39 to 41</em></span><span class="sign" aria-hidden="true"></span></summary>
+<ul><li><b>39</b><span>Visualisation, Trust, and Action: The Loop That Makes Manifestation Real</span><small>p.&nbsp;230</small></li><li><b>40</b><span>Motion vs. Action, and How to Become a Fast Learner</span><small>p.&nbsp;238</small></li><li><b>41</b><span>Finish What You Start: One Thing at a Time, Calmly — Then Faster</span><small>p.&nbsp;244</small></li></ul>
+</details>
+ <details class="part clay">
+<summary><span class="num" style="background:#F6DFB4">IX</span><span class="ptext"><strong>Becoming and Staying</strong><span>You’re tired of starting over.</span><em>Chapters 42 to 44</em></span><span class="sign" aria-hidden="true"></span></summary>
+<ul><li><b>42</b><span>Repetition Rewires Your Brain: How You Actually Become That Version</span><small>p.&nbsp;252</small></li><li><b>43</b><span>Private Growth: It Will Be All Okay</span><small>p.&nbsp;257</small></li><li><b>44</b><span>The Ambitious Life: A Daily System You Can Live With</span><small>p.&nbsp;262</small></li></ul>
+</details>
+ <div class="guide clay"><strong>Plus the Action Guide, page 269</strong><span>Every small action in one place: first day, mornings, evenings, every week.</span><a class="btn primary" href="#get">I found my chapter</a></div>
 </section>
 
-<section aria-label="What you will learn" style="display: flex; flex-direction: column; gap: 28px">
-  <h2 style="margin: 0; padding: 0 8px; font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: clamp(32px, 4vw, 46px); line-height: 1.1; text-wrap: balance">You were taught manifestation backwards.</h2>
-
-  <div style="display: flex; flex-wrap: wrap; gap: 20px">
-    <div style="flex: 1 1 280px; min-width: 0; padding: 28px; border-radius: 32px; background: #E9DECD; color: #5C4839; box-shadow: inset 8px 8px 18px rgba(130,90,50,0.18), inset -8px -8px 18px rgba(255,255,255,0.8)">
-      <div style="font-weight: 800; font-size: 15px">How you learned it</div>
-      <div style="font-family: 'Newsreader', Georgia, serif; font-size: 34px; line-height: 1.2">Wish. Then wait.</div>
-    </div>
-    <div style="flex: 1 1 280px; min-width: 0; padding: 28px; border-radius: 32px; background: #A5481F; color: #FFF8EF; box-shadow: 14px 16px 30px rgba(125,52,20,0.32), inset -8px -9px 18px rgba(80,28,6,0.38), inset 8px 9px 18px rgba(255,196,160,0.38)">
-      <div style="font-weight: 800; font-size: 15px">How this book teaches it</div>
-      <div style="font-family: 'Newsreader', Georgia, serif; font-size: 34px; line-height: 1.2">Want. Then become, one finished step at a time.</div>
-    </div>
-  </div>
-
-  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
-    <div style="flex: 1 1 340px; min-width: 0; padding: 30px; border-radius: 36px; background: #FBF3E6; box-shadow: 12px 14px 28px rgba(133,86,45,0.18), inset -7px -7px 14px rgba(160,105,55,0.11), inset 7px 7px 14px rgba(255,255,255,0.92)">
-      <h3 style="margin: 0 0 14px; font-size: 20px">First, you'll understand</h3>
-      <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px">
-        <li>Why knowing never turned into doing.</li>
-        <li>Why preparation became your favourite way of delaying.</li>
-        <li>Why your mind chases problems instead of solutions.</li>
-        <li>What is happening inside your brain while it does all of this.</li>
-      </ul>
-    </div>
-    <div style="flex: 1 1 340px; min-width: 0; padding: 30px; border-radius: 36px; background: #FBF3E6; box-shadow: 12px 14px 28px rgba(133,86,45,0.18), inset -7px -7px 14px rgba(160,105,55,0.11), inset 7px 7px 14px rgba(255,255,255,0.92)">
-      <h3 style="margin: 0 0 14px; font-size: 20px">Then you'll learn, in order, how to</h3>
-      <ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px">
-        <li>Quiet the noise.</li>
-        <li>See yourself clearly.</li>
-        <li>Calm down without slowing down.</li>
-        <li>Ask for what you want, properly.</li>
-        <li>Finish what you start, even imperfectly. Especially imperfectly.</li>
-      </ol>
-    </div>
-  </div>
+<section class="stack" aria-label="What you will learn">
+ <div class="head"><h2>You were taught manifestation backwards.</h2></div>
+ <div class="two stack">
+  <div class="vs old"><small>How you learned it</small><div class="big">Wish. Then wait.</div></div>
+  <div class="vs new"><small>How this book teaches it</small><div class="big">Want. Then become, one finished step at a time.</div></div>
+ </div>
+ <div class="two stack">
+  <div class="learn clay"><h3>First, you'll understand</h3><ul><li>Why knowing never turned into doing.</li><li>Why preparation became your favourite way of delaying.</li><li>Why your mind chases problems instead of solutions.</li><li>What is happening inside your brain while it does all of this.</li></ul></div>
+  <div class="learn clay"><h3>Then you'll learn, in order, how to</h3><ol><li>Quiet the noise.</li><li>See yourself clearly.</li><li>Calm down without slowing down.</li><li>Ask for what you want, properly.</li><li>Finish what you start, even imperfectly. Especially imperfectly.</li></ol></div>
+ </div>
 </section>
 
-<section id="get" aria-label="Get the book" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; padding: clamp(32px, 6vw, 72px) clamp(22px, 5vw, 64px); border-radius: 48px; background: #F3D5C6; box-shadow: 18px 22px 44px rgba(133,76,45,0.24), inset -10px -10px 22px rgba(150,75,45,0.18), inset 10px 10px 20px rgba(255,255,255,0.7)">
-  <h2 style="margin: 0; max-width: 20ch; font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; text-wrap: balance">Felt behind, stuck, or tired of starting over?</h2>
-  <p style="margin: 0; max-width: 60ch; font-size: 18px; color: #4F3528">This book was written for you. Student, job seeker, founder, or creator starting from zero, the system is the same. It starts with the want you already have.</p>
-  <p style="margin: 0; font-weight: 800; font-size: 18px">No magic. No pretending. The full system, from the first want to the person you become.</p>
-  <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px">
-    <span style="font-weight: 800; font-size: 46px; line-height: 1.1">₹299</span>
-    <span style="font-size: 22px; color: #4F3528">was <s>₹999</s></span>
-    <span style="padding: 6px 14px; border-radius: 999px; background: #FBF3E6; font-weight: 800; font-size: 15px; box-shadow: inset -3px -3px 6px rgba(150,75,45,0.20), inset 3px 3px 6px rgba(255,255,255,0.8)">70% off</span>
-  </div>
-  <sc-if value="{{ hasLink }}" hint-placeholder-val="{{ false }}">
-    <a href="{{ bookLink }}" style="display: inline-flex; align-items: center; min-height: 64px; padding: 0 40px; border-radius: 999px; background: #A5481F; color: #FFF8EF; font-weight: 800; font-size: 19px; text-decoration: none; box-shadow: 10px 12px 24px rgba(125,52,20,0.36), inset -5px -6px 10px rgba(80,28,6,0.40), inset 5px 6px 10px rgba(255,196,160,0.45)">Get your copy</a>
-  </sc-if>
-  <sc-if value="{{ noLink }}" hint-placeholder-val="{{ true }}">
-    <button type="button" onClick="{{ explain }}" style="min-height: 64px; padding: 0 40px; border: 0; cursor: pointer; border-radius: 999px; background: #A5481F; color: #FFF8EF; font-weight: 800; font-size: 19px; box-shadow: 10px 12px 24px rgba(125,52,20,0.36), inset -5px -6px 10px rgba(80,28,6,0.40), inset 5px 6px 10px rgba(255,196,160,0.45)">Get your copy</button>
-  </sc-if>
-  <sc-if value="{{ showNote }}" hint-placeholder-val="{{ false }}">
-    <div role="status" style="font-size: 15px; font-weight: 700; color: #7A2F12">The download link hasn't been added yet.</div>
-  </sc-if>
+<section id="get" class="final clay" aria-label="Get the book">
+ <h2>Felt behind, stuck, or tired of starting over?</h2>
+ <p>This book was written for you. Student, job seeker, founder, or creator starting from zero, the system is the same. It starts with the want you already have.</p>
+ <p><strong>No magic. No pretending. The full system, from the first want to the person you become.</strong></p>
+ <div class="price"><strong>₹299</strong><span>was <s>₹999</s></span><span class="off">70% off</span></div>
+ <a class="btn primary" data-buy href="https://mintlink.in/m/book-it-starts-with-wanting-cf07ce38">Get your copy</a>
 </section>
 
-<footer style="text-align: center; font-size: 14px; color: #6B5444">It Starts With Wanting · Arbaz Ali · Want it. Start it. Finish it. Become it.</footer>
+<footer>It Starts With Wanting · Arbaz Ali · Want it. Start it. Finish it. Become it.</footer>
 </main>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"bookLink":{"editor":"text","default":"https://mintlink.in/m/book-it-starts-with-wanting-cf07ce38"},"$preview":{"width":1280,"height":3800}}'>
-class Component extends DCLogic {
-constructor(props) {
-super(props);
-this.state = { open: { 1: true }, note: false };
-}
-renderVals() {
-const data = [
-['I', 'It Starts With Wanting Something', 'You want something but haven’t named it.', '#F6DFB4', [
-[1, 'It Doesn’t Start With Manifestation', 9],
-[2, 'Who This Book Is For: Seven Lives, One Starting Point', 17],
-[3, 'The Goal Map: What Do You Actually Want?', 22]]],
-['II', 'Why You Don’t Start', 'You know what to do and still don’t.', '#F3D5C6', [
-[4, 'The Knowing–Doing Gap', 28],
-[5, 'Real Productivity vs. Pretending Productivity', 39],
-[6, 'Perfect Decisions vs. Honest Decisions', 44],
-[7, 'The Overthinking Spiral: Why Smart People Never Feel Ready', 49],
-[8, 'Procrastination: The Delay You Don’t Notice', 54],
-[9, 'Procrastination + Perfection: The Worst Combination', 60]]],
-['III', 'Control First: Stimulation and Environment', 'Your phone keeps winning.', '#DFE6CC', [
-[10, 'Control Your Stimulation Before You Chase Clarity', 65],
-[11, 'Control Your Environment: Design, Not Willpower', 73],
-[12, 'Addictions: A Brief, Honest Note — And Where to Go Deeper', 78],
-[13, 'Boundaries: Constant Access, Real Respect', 82],
-[14, 'Self-Control: Environment, Pause, and the If–Then Plan', 86]]],
-['IV', 'See Yourself: Self-Awareness', 'The voice in your head keeps replaying things.', '#D8E3E6', [
-[15, 'Self-Awareness: Watching Yourself', 93],
-[16, 'Emotional Intelligence: Ownership, Blame, and Directing Your Awareness', 99],
-[17, 'Feelings Are Signals, Not Verdicts', 106],
-[18, 'Self-Respect: The Promise You Keep to Yourself', 115],
-[19, 'Comparison, FOMO, and the Rush: What You Feel When You See Others Ahead', 122],
-[20, 'Your Brain Is Looking For Proof: Confirmation Bias', 127]]],
-['V', 'Dopamine, Calm, and the Nervous System', 'You feel rushed, pulled, and behind.', '#F6DFB4', [
-[21, 'Dopamine: What It Is, How It Works, and Why You Get Pulled', 133],
-[22, 'Slowing Down: The Secret to a Regulated Nervous System', 139],
-[23, 'Calm Inside, Fast Outside: Urgency That Helps vs. Urgency That Hurts', 145],
-[24, 'Systems, Not Stress: Every Thing Has Its Own System', 151],
-[25, 'The Rush State and the Present Moment: Stop Missing Your Life', 156],
-[26, 'The Self-Growth Trap: When Discipline, Obsession, Ego, and Manifestation Become Dopamine', 160],
-[27, 'Life Is Simpler Than You Make It: Opportunities Are Already in Front of You', 166]]],
-['VI', 'Clarity: What Do You Really Want?', 'Your goal is still blurry.', '#F3D5C6', [
-[28, 'Clarity First: The Law of Clarity, and Why Blurry Wants Get Blurry Answers', 171],
-[29, 'Identity and Frequency: Become First, Then Receive', 176],
-[30, 'Feeling First, Thing Second: Present Tense Without Lying to Yourself', 183]]],
-['VII', 'Manifestation: The Core Practice', 'You tried affirmations and nothing moved.', '#DFE6CC', [
-[31, 'The Delusional Optimist: ‘Of Course This Works Out For Me’', 188],
-[32, 'Manifestation Is a Battle', 192],
-[33, 'The 4-Step Formula, In Full', 199],
-[34, 'Gratitude, Daily Practice, and the Mistakes Everyone Makes', 203],
-[35, 'Wanting Without Chasing: The GTA 6 Lesson', 208],
-[36, 'Act Like You’ve Already Won, Then Work Backwards', 212],
-[37, 'The Laws: Alignment, Detachment, Compensation, and the Rest', 217],
-[38, 'Entitlement vs. Ownership: The Gym Test', 223]]],
-['VIII', 'Action, Trust, and Finishing', 'You start a lot and finish little.', '#D8E3E6', [
-[39, 'Visualisation, Trust, and Action: The Loop That Makes Manifestation Real', 230],
-[40, 'Motion vs. Action, and How to Become a Fast Learner', 238],
-[41, 'Finish What You Start: One Thing at a Time, Calmly — Then Faster', 244]]],
-['IX', 'Becoming and Staying', 'You’re tired of starting over.', '#F6DFB4', [
-[42, 'Repetition Rewires Your Brain: How You Actually Become That Version', 252],
-[43, 'Private Growth: It Will Be All Okay', 257],
-[44, 'The Ambitious Life: A Daily System You Can Live With', 262]]]
-];
-const open = this.state.open;
-const allOpen = data.every((d, i) => open[i]);
-const parts = data.map((d, i) => ({
-num: d[0], title: d[1], hook: d[2], tint: d[3],
-range: 'Chapters ' + d[4][0][0] + ' to ' + d[4][d[4].length - 1][0],
-chapters: d[4].map((c) => ({ n: c[0], t: c[1], p: c[2] })),
-open: !!open[i],
-sign: open[i] ? '−' : '+',
-toggle: () => this.setState({ open: Object.assign({}, this.state.open, { [i]: !this.state.open[i] }) })
-}));
-const link = (this.props.bookLink || 'https://mintlink.in/m/book-it-starts-with-wanting-cf07ce38').trim();
-const safe = /^https:\/\//i.test(link);
-return {
-parts,
-allLabel: allOpen ? 'Close all' : 'Show all 44 chapters',
-toggleAll: () => {
-const next = {};
-if (!allOpen) data.forEach((d, i) => { next[i] = true; });
-this.setState({ open: next });
-},
-bookLink: link,
-hasLink: safe,
-noLink: !safe,
-showNote: !safe && this.state.note,
-explain: () => this.setState({ note: true })
-};
-}
-}
+
+<aside class="bar clay" id="bar" aria-label="Buy the book">
+ <div><strong>₹299</strong><small><s>₹999</s> · 70% off</small></div>
+ <a class="btn primary" href="https://mintlink.in/m/book-it-starts-with-wanting-cf07ce38">Get your copy</a>
+</aside>
+
+<script>
+(function(){
+ var parts=[].slice.call(document.querySelectorAll('details.part')),all=document.getElementById('all');
+ function allOpen(){return parts.every(function(d){return d.open})}
+ function label(){all.textContent=allOpen()?'Close all':'Show all 44 chapters'}
+ all.hidden=false;
+ all.addEventListener('click',function(){var o=!allOpen();parts.forEach(function(d){d.open=o});label()});
+ parts.forEach(function(d){d.addEventListener('toggle',label)});
+ /* Hide the sticky bar while a main buy button is already on screen. */
+ if('IntersectionObserver' in window){
+  var seen=new Set(),bar=document.getElementById('bar');
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){x.isIntersecting?seen.add(x.target):seen.delete(x.target)});bar.classList.toggle('away',seen.size>0)});
+  document.querySelectorAll('[data-buy]').forEach(function(a){io.observe(a)});
+ }
+})();
 </script>
 </body>
 </html>
